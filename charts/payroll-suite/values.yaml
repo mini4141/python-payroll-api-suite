@@ -1,0 +1,38 @@
+# kind defaults; scripts/deploy.sh overrides for EKS (RDS, S3, ECR, Secrets Manager, IRSA).
+image:
+  py: python-payroll-api-suite/py
+  web: python-payroll-api-suite/web
+  tag: dev
+  pullPolicy: IfNotPresent
+
+inCluster:
+  postgres: true   # false on EKS: RDS
+  s3: true         # false on EKS: real S3 through IRSA
+
+# Local: a Kubernetes Secret from these values. EKS: secretsManagerId is read by an init container (IRSA).
+secrets:
+  postgresPassword: ""
+  jwtSecret: ""
+  payloadSecret: ""
+  demoPassword: ""
+  cmsAdminPassword: ""
+secretsManagerId: ""
+
+aws:
+  region: ap-southeast-2
+  bucket: python-payroll-api-suite-payslips
+
+serviceAccount:
+  roleArn: ""      # IRSA role (S3 + Secrets Manager) on EKS
+
+llm:
+  modelRepo: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
+  threads: 2
+  timeoutSeconds: 5
+
+elasticsearch:
+  heap: 512m
+
+ingress:
+  enabled: true
+  className: nginx

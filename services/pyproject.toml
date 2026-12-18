@@ -1,0 +1,62 @@
+[project]
+name = "payroll-suite-services"
+version = "0.1.0"
+description = "Payroll, invoicing, search and GraphQL BFF services"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.168,<0.169",
+  "uvicorn[standard]>=0.58,<0.59",
+  "pydantic>=2.14,<3",
+  "pydantic-settings>=2.16,<3",
+  "sqlalchemy[asyncio]>=2.0,<2.2",
+  "asyncpg>=0.32,<0.33",
+  "alembic>=1.20,<1.21",
+  "psycopg[binary]>=3.3,<3.4",
+  "grpcio>=1.86,<1.87",
+  "protobuf>=7.35,<8",
+  "aiokafka>=0.15,<0.16",
+  "elasticsearch[async]>=8.19,<9",
+  "redis>=8.2,<9",
+  "boto3>=1.45,<2",
+  "fpdf2>=2.9,<3",
+  "httpx>=0.29,<0.30",
+  "strawberry-graphql[fastapi]>=0.347,<0.348",
+  "pyjwt>=2.15,<3",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2,<10",
+  "pytest-asyncio>=1.5,<2",
+  "testcontainers[postgres,kafka,elasticsearch,redis]>=4.15,<5",
+  "grpcio-tools>=1.86,<1.87",
+  "openapi-spec-validator>=0.9,<0.10",
+  "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs Docker (Testcontainers)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["payrollsuite", "alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]
+known-first-party = ["common", "payroll", "invoicing", "search", "bff", "payrollsuite"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependencies are declared as Depends()/Query() defaults by design
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]

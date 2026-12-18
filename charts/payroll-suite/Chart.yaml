@@ -1,0 +1,6 @@
+apiVersion: v2
+name: payroll-suite
+description: Payroll, invoicing, search, GraphQL BFF, Next.js + Payload CMS, with Kafka, Elasticsearch, Redis and llama.cpp
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

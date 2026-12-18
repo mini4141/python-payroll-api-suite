@@ -1,0 +1,9 @@
+**/node_modules
+.local
+.git
+proof
+infra
+services/.venv
+web/.next
+web/storybook-static
+tests/e2e/test-results

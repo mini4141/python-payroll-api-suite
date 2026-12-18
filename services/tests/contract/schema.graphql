@@ -1,0 +1,83 @@
+type CtaCount {
+  variant: String!
+  clicks: Int!
+}
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+type Facet {
+  key: String!
+  count: Int!
+}
+
+type Invoice {
+  id: String!
+  costCentre: String!
+  totalMinor: Int!
+  currency: String!
+  lines: [InvoiceLine!]!
+}
+
+type InvoiceHit {
+  invoiceId: String!
+  runId: String!
+  costCentre: String!
+  totalMinor: Int!
+  currency: String!
+  categories: [String!]!
+  score: Float
+  highlight: [String!]!
+  lines: [InvoiceLine!]!
+}
+
+type InvoiceLine {
+  text: String!
+  amountMinor: Int!
+  category: String!
+  source: String!
+}
+
+type Mutation {
+  login(username: String!, password: String!): Session!
+  startRun(period: String!): Run!
+  ctaClick(variant: String!): Boolean!
+}
+
+type Query {
+  run(id: ID!): Run
+  runs: [Run!]!
+  searchInvoices(q: String = null, category: String = null, runId: String = null): SearchResult!
+  ctaCounts: [CtaCount!]!
+}
+
+type Run {
+  id: String!
+  period: String!
+  status: String!
+  payslips: Int!
+  totals: Totals
+  createdAt: DateTime!
+  completedAt: DateTime
+  invoicedAt: DateTime
+  invoices: [Invoice!]!
+}
+
+type SearchResult {
+  total: Int!
+  hits: [InvoiceHit!]!
+  categoryFacets: [Facet!]!
+}
+
+type Session {
+  token: String!
+  user: String!
+}
+
+type Totals {
+  currency: String!
+  grossMinor: Int!
+  taxMinor: Int!
+  netMinor: Int!
+  employerMinor: Int!
+}

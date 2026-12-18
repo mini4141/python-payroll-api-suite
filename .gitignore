@@ -1,0 +1,29 @@
+# secrets and local state
+.env
+.local/
+*.pem
+*.key
+kubeconfig*
+# IaC
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# build output and dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.next/
+dist/
+build/
+storybook-static/
+web/test-results/
+tests/e2e/test-results/
+tests/e2e/reports/
+.lighthouseci/
+next-env.d.ts
+web/payload-types.ts
+tests/lighthouse/.lighthouseci/

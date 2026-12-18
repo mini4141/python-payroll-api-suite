@@ -1,0 +1,10 @@
+packages:
+  - web
+  - tests/e2e
+storeDir: .local/pnpm-store
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+  sharp: false
+  "@parcel/watcher": false
+minimumReleaseAge: 1440

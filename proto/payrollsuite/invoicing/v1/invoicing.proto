@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package payrollsuite.invoicing.v1;
+
+// Invoicing issues one invoice per cost centre for a completed payroll run.
+service InvoicingService {
+  rpc IssueInvoice(IssueInvoiceRequest) returns (IssueInvoiceResponse);
+}
+
+message Money {
+  // Integer minor units (cents) and an ISO 4217 currency code.
+  int64 amount_minor = 1;
+  string currency = 2;
+}
+
+message InvoiceLine {
+  string text = 1;
+  Money amount = 2;
+}
+
+message IssueInvoiceRequest {
+  string run_id = 1;
+  string period = 2;
+  string cost_centre = 3;
+  repeated InvoiceLine lines = 4;
+}
+
+message CategorisedLine {
+  string text = 1;
+  Money amount = 2;
+  // salaries | taxes | benefits | fees | other
+  string category = 3;
+  // llm | fallback
+  string source = 4;
+}
+
+message IssueInvoiceResponse {
+  string invoice_id = 1;
+  Money total = 2;
+  repeated CategorisedLine lines = 3;
+}

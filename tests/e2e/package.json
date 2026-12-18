@@ -1,0 +1,12 @@
+{
+  "name": "payroll-suite-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.65.2"
+  }
+}

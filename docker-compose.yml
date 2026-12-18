@@ -1,0 +1,140 @@
+# Local stack (Phase 1). Every container, network and volume is under the compose project `ppas`.
+name: ppas
+
+x-py: &py
+  image: python-payroll-api-suite/py:dev
+  build: ./services
+  restart: unless-stopped
+  environment: &pyenv
+    DATABASE_URL: postgresql+asyncpg://payroll:${POSTGRES_PASSWORD}@postgres:5432/payroll
+    KAFKA_BOOTSTRAP: kafka:9092
+    ES_URL: http://elasticsearch:9200
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT: http://s3:4566
+    S3_BUCKET: python-payroll-api-suite-payslips
+    AWS_ACCESS_KEY_ID: test
+    AWS_SECRET_ACCESS_KEY: test
+    LLM_URL: http://llm:8080
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-5}
+    INVOICING_GRPC: invoicing:50051
+    PAYROLL_URL: http://payroll:8000
+    INVOICING_URL: http://invoicing:8000
+    SEARCH_URL: http://search:8000
+    JWT_SECRET: ${JWT_SECRET}
+    DEMO_PASSWORD: ${DEMO_PASSWORD}
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+
+services:
+  postgres:
+    image: postgres:16.11
+    environment: { POSTGRES_USER: payroll, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: payroll }
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/docker/pg-init.sql:/docker-entrypoint-initdb.d/10-cms.sql:ro
+    ports: ["127.0.0.1:15433:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U payroll"], interval: 3s, retries: 30 }
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:59092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:59092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    ports: ["127.0.0.1:59092:59092"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null"]
+      interval: 5s
+      retries: 30
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    ports: ["127.0.0.1:59200:9200"]
+    healthcheck: { test: ["CMD-SHELL", "curl -fs localhost:9200/_cluster/health"], interval: 5s, retries: 40 }
+
+  redis:
+    image: redis:7.4.12-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+
+  s3:
+    image: localstack/localstack:4.9.2
+    environment: { SERVICES: s3, DEFAULT_REGION: ap-southeast-2 }
+    healthcheck: { test: ["CMD-SHELL", "curl -fs localhost:4566/_localstack/health | grep -q '\"s3\": \"\\(available\\|running\\)\"'"], interval: 3s, retries: 40 }
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0
+    command: ["-hf", "${LLM_MODEL_REPO}", "--host", "0.0.0.0", "--port", "8080", "-c", "4096", "--parallel", "4", "-t", "4"]
+    environment: { LLAMA_CACHE: /models }
+    volumes: [models:/models]
+    ports: ["127.0.0.1:58080:8080"]
+    healthcheck: { test: ["CMD-SHELL", "curl -fs localhost:8080/health"], interval: 5s, retries: 120 }
+
+  migrate:
+    <<: *py
+    restart: "no"
+    command: ["sh", "-c", "alembic upgrade head && python -m common.seed"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+      s3: { condition: service_healthy }
+
+  payroll:
+    <<: *py
+    environment: { <<: *pyenv, SERVICE_NAME: payroll }
+    command: ["uvicorn", "payroll.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports: ["127.0.0.1:${PAYROLL_PORT:-8010}:8000"]
+
+  invoicing:
+    <<: *py
+    environment: { <<: *pyenv, SERVICE_NAME: invoicing }
+    command: ["uvicorn", "invoicing.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports: ["127.0.0.1:${INVOICING_PORT:-8020}:8000", "127.0.0.1:55051:50051"]
+
+  search:
+    <<: *py
+    environment: { <<: *pyenv, SERVICE_NAME: search }
+    command: ["uvicorn", "search.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports: ["127.0.0.1:${SEARCH_PORT:-8030}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      elasticsearch: { condition: service_healthy }
+
+  bff:
+    <<: *py
+    environment: { <<: *pyenv, SERVICE_NAME: bff }
+    command: ["uvicorn", "bff.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports: ["127.0.0.1:${BFF_PORT:-8040}:8000"]
+
+  web:
+    image: python-payroll-api-suite/web:dev
+    build: { context: ., dockerfile: web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      DATABASE_URI: postgresql://payroll:${POSTGRES_PASSWORD}@postgres:5432/cms
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      CMS_ADMIN_EMAIL: admin@payroll.local
+      CMS_ADMIN_PASSWORD: ${CMS_ADMIN_PASSWORD}
+      BFF_URL: http://bff:8000
+    ports: ["127.0.0.1:${WEB_PORT:-3410}:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      bff: { condition: service_started }
+
+volumes:
+  pgdata:
+  esdata:
+  models:

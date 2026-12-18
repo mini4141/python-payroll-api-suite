@@ -1,0 +1,90 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python lint, pytest (unit, contract, Testcontainers), buf lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults: { run: { working-directory: services } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with: { version: "0.10.3" }
+      - run: uv sync --frozen --python 3.12
+      - run: uv run ruff check . && uv run ruff format --check .
+      - name: pytest unit + contract + Testcontainers (PostgreSQL, Kafka, Elasticsearch, Redis)
+        run: uv run pytest -p no:warnings --junitxml=../reports/pytest.xml
+      - name: buf lint
+        working-directory: proto
+        run: npx --yes @bufbuild/buf@1.75.0 lint
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pytest, path: reports }
+
+  web:
+    name: Web type-check, Vitest, Storybook build, Next.js build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter payroll-suite-web lint
+      - run: pnpm --filter payroll-suite-web test
+      - run: pnpm --filter payroll-suite-web build-storybook
+      - run: pnpm --filter payroll-suite-web build
+        env: { PAYLOAD_SECRET: ci-only-build-secret }
+
+  infra:
+    name: Helm lint, Terraform validate, shell syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/setup-helm@v4
+      - run: helm lint charts/payroll-suite
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra init -backend=false -input=false >/dev/null
+          terraform -chdir=infra validate
+      - run: for f in scripts/*.sh; do bash -n "$f"; done
+
+  e2e:
+    name: Compose stack, headline run, Playwright, Lighthouse CI
+    needs: [python, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter payroll-suite-e2e exec playwright install --with-deps chromium
+      - name: Start the stack (PostgreSQL, Kafka, Elasticsearch, Redis, S3, llama.cpp, services, web)
+        run: bash scripts/dev-up.sh
+      - name: Headline payroll run (50 employees, timed)
+        run: bash scripts/headline.sh
+      - name: Playwright (payroll run to search, marketing A/B, CMS publish)
+        run: |
+          set -a; . ./.env; set +a
+          pnpm --filter payroll-suite-e2e exec playwright test
+        env: { PROOF_TESTS: reports }
+      - name: Lighthouse CI (SEO, performance, accessibility >= 0.9)
+        working-directory: tests/lighthouse
+        run: |
+          export CHROME_PATH=$(node -e "import('../e2e/node_modules/@playwright/test/index.mjs').then(m=>console.log(m.chromium.executablePath()))")
+          npx --prefix ../e2e lhci autorun --config=./lighthouserc.cjs
+      - if: failure()
+        run: docker compose -f docker-compose.yml --env-file .env logs --tail 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e, path: "tests/e2e/reports\ntests/lighthouse/.lighthouseci" }
