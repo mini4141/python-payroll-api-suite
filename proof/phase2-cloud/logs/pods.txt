@@ -1,0 +1,13 @@
+# kubectl: secrets init container (Secrets Manager via IRSA) and service logs
+ensure_db: database cms exists
+Defaulted container "migrate" out of: migrate, secrets (init)
+seed: 7 country rates, 50 employees, topics ['payroll.run.completed', 'invoice.issued'], bucket ready
+Defaulted container "invoicing" out of: invoicing, secrets (init)
+{"ts": "2026-12-18T20:50:58.972Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer social security contributions, Operations", "category": "taxes", "source": "llm", "ms": 5229}
+{"ts": "2026-12-18T20:50:58.974Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer of record service fee, 10 x EUR 199.00", "category": "fees", "source": "llm", "ms": 5231}
+{"ts": "2026-12-18T20:50:58.984Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "a4bc28a1-2142-47ef-8e73-3ea826e9688f", "run_id": "6306fb08-7736-4192-84d9-f8f51ec26b67", "cost_centre": "Operations", "total_minor": 8749471, "event": "invoice.issued"}
+{"ts": "2026-12-18T20:51:00.164Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Gross salaries, Sales team (10 employees)", "category": "salaries", "source": "llm", "ms": 6421}
+{"ts": "2026-12-18T20:51:00.272Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Private health insurance top-up, 10 members", "category": "benefits", "source": "llm", "ms": 6529}
+{"ts": "2026-12-18T20:51:00.273Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer social security contributions, Sales", "category": "taxes", "source": "llm", "ms": 6530}
+{"ts": "2026-12-18T20:51:00.274Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer of record service fee, 10 x EUR 199.00", "category": "fees", "source": "llm", "ms": 6531}
+{"ts": "2026-12-18T20:51:00.312Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "7abdb66a-b05e-42aa-8fd2-65f525af29fc", "run_id": "6306fb08-7736-4192-84d9-f8f51ec26b67", "cost_centre": "Sales", "total_minor": 7708299, "event": "invoice.issued"}

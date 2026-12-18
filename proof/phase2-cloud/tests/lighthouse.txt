@@ -1,0 +1,19 @@
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+⚠️   GitHub token not set
+Healthcheck passed!
+Running Lighthouse 3 time(s) on http://<ingress>/
+Run #1...done.
+Run #2...done.
+Run #3...done.
+Running Lighthouse 3 time(s) on http://<ingress>/pricing
+Run #1...done.
+Run #2...done.
+Run #3...done.
+Done running Lighthouse!
+Checking assertions against 2 URL(s), 6 total run(s)
+All results processed!
+Dumping 6 reports to disk at C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\4-python-payroll-api-suite\proof\phase2-cloud\tests\lighthouse...
+Done writing reports to disk.
+Done running autorun.

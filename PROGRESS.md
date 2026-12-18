@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cloud window: not started
+Cloud window: started 2026-12-18T20:29:29Z (first terraform apply), destroyed and verified 2026-12-18T21:10:35Z (41 min)
 
 ## Disk baseline (operation 4, 2026-12-19)
 
@@ -23,7 +23,7 @@ Cloud window: not started
 - [x] TDD and tests as the safety net: run calculator test written first
 - [x] React and TypeScript front end: `web/`
 - [x] Java/Spring or Python back end, REST and GraphQL APIs: `logs/graphql-query.txt`
-- [ ] AWS: `phase2-cloud/resources.txt` (Phase 2)
+- [x] AWS: `phase2-cloud/resources.txt`
 - [x] Storybook and design collaboration: `screenshots/06-storybook.png`
 - [x] Python, SQL, React and Next.js in production services
 - [x] Secure systems: auth, API security, secrets: `logs/auth-check.txt`
@@ -44,14 +44,20 @@ Cloud window: not started
 
 ## Phase 2: cloud, AWS (SPECS §10)
 
-- [ ] `screenshots/01-cloud-run-page.png`, `02-cloud-home.png`
-- [ ] `logs/cloud-payroll-run.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-run-page.png`, `02-cloud-home.png`
+- [x] `logs/cloud-payroll-run.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS §11)
 
-- [ ] `destroy.sh` uninstalls releases, waits for the load balancer, empties ECR and S3, `terraform destroy`
-- [ ] `verify-destroyed.sh`: no EKS cluster, RDS instance, S3 bucket, ECR repo, load balancer or EBS volume
+- [x] `destroy.sh` uninstalls releases, waits for the load balancer, empties ECR and S3, `terraform destroy`
+- [x] `verify-destroyed.sh`: no EKS cluster, RDS instance, S3 bucket, ECR repo, load balancer or EBS volume
 
 ## Phase 4: write-up
 
-- [ ] `docs/PORTFOLIO.md`, `README.md`, `docs/AI_USAGE.md`
+- [x] `docs/PORTFOLIO.md`, `README.md`, `docs/AI_USAGE.md`
+
+## Notes
+
+- Cloud result: full proof. Headline on EKS 15.8 s; Playwright 3/3 (payroll run to search, marketing A/B, CMS publish); Lighthouse 1.0 performance, accessibility, SEO.
+- One fix inside the cloud window: RDS PostgreSQL 16 forces TLS; the CMS connection string now asks for it (see DECISIONS).
+- Cost estimate about USD 0.35.

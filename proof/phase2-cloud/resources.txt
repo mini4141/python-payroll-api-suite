@@ -1,0 +1,159 @@
+# Deployed resources (2026-12-18T20:53:12Z), from Terraform state and describe calls
+
+## terraform state list
+data.aws_availability_zones.available
+data.aws_caller_identity.current
+data.aws_iam_policy_document.eks_assume
+data.aws_iam_policy_document.irsa["app"]
+data.aws_iam_policy_document.irsa["fluent-bit"]
+data.aws_iam_policy_document.node_assume
+aws_cloudwatch_log_group.containers
+aws_db_instance.main
+aws_db_subnet_group.main
+aws_ecr_repository.repo["py"]
+aws_ecr_repository.repo["web"]
+aws_eks_cluster.main
+aws_eks_node_group.main
+aws_iam_openid_connect_provider.eks
+aws_iam_role.app
+aws_iam_role.cluster
+aws_iam_role.fluent_bit
+aws_iam_role.node
+aws_iam_role_policy.app
+aws_iam_role_policy.fluent_bit
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_internet_gateway.main
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.payslips
+aws_s3_bucket_public_access_block.payslips
+aws_secretsmanager_secret.app
+aws_secretsmanager_secret_version.app
+aws_security_group.db
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_id.bucket
+random_password.app["cms_admin"]
+random_password.app["demo"]
+random_password.app["jwt"]
+random_password.app["payload"]
+random_password.db
+
+## EKS
+---------------------------------------------------------------
+|                       DescribeCluster                       |
++---------------------------+-----------+---------+-----------+
+|           name            | platform  | status  |  version  |
++---------------------------+-----------+---------+-----------+
+|  python-payroll-api-suite |  eks.29   |  ACTIVE |  1.35     |
++---------------------------+-----------+---------+-----------+
+-----------------------
+|  DescribeNodegroup  |
++----------+----------+
+|  desired | status   |
++----------+----------+
+|  2       |  ACTIVE  |
++----------+----------+
+||   instanceTypes   ||
+|+-------------------+|
+||  t3.large         ||
+|+-------------------+|
+
+## RDS
+---------------------------------------------------------------------------
+|                           DescribeDBInstances                           |
++--------------+-----------+----------+---------+-------------+-----------+
+|     class    |  engine   | multiAZ  | public  |   status    |  version  |
++--------------+-----------+----------+---------+-------------+-----------+
+|  db.t4g.micro|  postgres |  False   |  False  |  available  |  16.13    |
++--------------+-----------+----------+---------+-------------+-----------+
+
+## S3 payslip PDFs (bucket python-payroll-api-suite-payslips-590044)
+Total Objects: 100
+   Total Size: 123490
+2026-12-19 03:50:54       1243 payslips/2026-12/6306fb08-7736-4192-84d9-f8f51ec26b67/02a9984c-bd2b-455a-a9b9-c65d5530c239.pdf
+2026-12-19 03:50:54       1233 payslips/2026-12/6306fb08-7736-4192-84d9-f8f51ec26b67/06d64f50-fcc4-4aa9-86d4-f51cf7466218.pdf
+2026-12-19 03:50:54       1236 payslips/2026-12/6306fb08-7736-4192-84d9-f8f51ec26b67/0a4126af-0993-4256-b56c-a6823e8a4aa4.pdf
+
+aws: [ERROR]: [Errno 22] Invalid argument
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 22] Invalid argument
+
+## ECR
+-------------------------------------------------------
+|                   DescribeImages                    |
++------------------------------+------------+---------+
+|             repo             |  sizeMB    |   tag   |
++------------------------------+------------+---------+
+|  python-payroll-api-suite/py |  155242260 |  None   |
+|  python-payroll-api-suite/py |  1995      |  None   |
+|  python-payroll-api-suite/py |  155242260 |  cloud  |
++------------------------------+------------+---------+
+-------------------------------------------------------
+|                   DescribeImages                    |
++-------------------------------+-----------+---------+
+|             repo              |  sizeMB   |   tag   |
++-------------------------------+-----------+---------+
+|  python-payroll-api-suite/web |  1580     |  None   |
+|  python-payroll-api-suite/web |  76543135 |  None   |
+|  python-payroll-api-suite/web |  76543135 |  cloud  |
++-------------------------------+-----------+---------+
+
+## Secrets Manager (value never printed)
+-------------------------------------------------------------------
+|                         DescribeSecret                          |
++----------------------------+------------------------------------+
+|        lastAccessed        |               name                 |
++----------------------------+------------------------------------+
+|  2026-12-18T07:00:00+07:00 |  python-payroll-api-suite/app-env  |
++----------------------------+------------------------------------+
+
+## IAM roles for service accounts
+{"eks.amazonaws.com/role-arn":"arn:aws:iam::<account>:role/python-payroll-api-suite-app","meta.helm.sh/release-name":"payroll-suite","meta.helm.sh/release-namespace":"default"}
+{"eks.amazonaws.com/role-arn":"arn:aws:iam::<account>:role/python-payroll-api-suite-fluent-bit","meta.helm.sh/release-name":"fluent-bit","meta.helm.sh/release-namespace":"amazon-cloudwatch"}
+
+## Load balancer
+-----------------------------------------------------------------------------------------------
+|                                    DescribeLoadBalancers                                    |
++-----------+---------------------------------------------------------------------------------+
+|  dns      |  <ingress>   |
+|  instances|  2                                                                              |
++-----------+---------------------------------------------------------------------------------+
+
+## Kubernetes
+NAME STATUS VERSION INTERNAL-IP
+ip-10-44-0-247.ap-southeast-2.compute.internal Ready v1.35.11-eks-609cc31 <ip>
+ip-10-44-1-149.ap-southeast-2.compute.internal Ready v1.35.11-eks-609cc31 <ip>
+NAMESPACE          NAME                                       READY  STATUS     NODE
+amazon-cloudwatch  fluent-bit-aws-for-fluent-bit-2gbw8        1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+amazon-cloudwatch  fluent-bit-aws-for-fluent-bit-dsx89        1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+default            bff-6cd7b75ff5-8fldz                       1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            elasticsearch-76d5b88b88-cht66             1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+default            invoicing-5c9b5784d6-f6rvz                 1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            kafka-56885ff8d5-95wxr                     1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            llm-6b67f65fdf-ftfff                       1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+default            migrate-7f22h                              0/1    Completed  ip-10-44-1-149.ap-southeast-2.compute.internal
+default            payroll-6859bcbdcf-pmtfw                   1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            redis-57bddc4d9-8628c                      1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            search-687b7b6f9f-4qnf8                    1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+default            web-774594dd64-9kb9r                       1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+ingress-nginx      ingress-nginx-controller-5f66756497-xv8x2  1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+kube-system        aws-node-8t5br                             2/2    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+kube-system        aws-node-nmb5m                             2/2    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+kube-system        coredns-7746989c5d-mjfbk                   1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+kube-system        coredns-7746989c5d-x92t9                   1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+kube-system        kube-proxy-9rnwp                           1/1    Running    ip-10-44-1-149.ap-southeast-2.compute.internal
+kube-system        kube-proxy-wl6rr                           1/1    Running    ip-10-44-0-247.ap-southeast-2.compute.internal
+NAME            CLASS   HOSTS   ADDRESS                                                                        PORTS   AGE
+payroll-suite   nginx   *       <ingress>   80      8m53s
+
+## helm
+NAME         	NAMESPACE        	REVISION	UPDATED                              	STATUS  	CHART                   	APP VERSION
+fluent-bit   	amazon-cloudwatch	1       	2026-12-19 03:44:20.9891494 +0700 +07	deployed	aws-for-fluent-bit-0.2.1	3.2.1      
+ingress-nginx	ingress-nginx    	1       	2026-12-19 03:43:43.6774327 +0700 +07	deployed	ingress-nginx-4.15.1    	1.15.1     
+payroll-suite	default          	1       	2026-12-19 03:44:49.2096591 +0700 +07	deployed	payroll-suite-1.0.0     	1.0.0      

@@ -1,0 +1,36 @@
+<testsuites id="" name="" tests="5" failures="0" skipped="2" errors="0" time="28.893617">
+<testsuite name="cms.e2e.ts" timestamp="2026-12-18T20:50:30.763Z" hostname="" tests="1" failures="0" skipped="0" time="12.228" errors="0">
+<testcase name="publishing a pricing block in Payload changes the live page" classname="cms.e2e.ts" time="12.228">
+</testcase>
+</testsuite>
+<testsuite name="marketing.e2e.ts" timestamp="2026-12-18T20:50:30.763Z" hostname="" tests="1" failures="0" skipped="0" time="3.192" errors="0">
+<testcase name="home and pricing come from the CMS; the CTA variant is sticky and its click is counted" classname="marketing.e2e.ts" time="3.192">
+</testcase>
+</testsuite>
+<testsuite name="payroll.e2e.ts" timestamp="2026-12-18T20:50:30.763Z" hostname="" tests="1" failures="0" skipped="0" time="10.294" errors="0">
+<testcase name="payroll run for 50 employees ends as categorised, searchable invoices" classname="payroll.e2e.ts" time="10.294">
+<system-out>
+<![CDATA[run invoiced and on screen in 7.6 s
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="screens.e2e.ts" timestamp="2026-12-18T20:50:30.763Z" hostname="" tests="2" failures="0" skipped="2" time="0.26" errors="0">
+<testcase name="storybook: InvoiceTable story" classname="screens.e2e.ts">
+<properties>
+<property name="skip" value="proof capture only">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="ci: GitHub Actions run on main" classname="screens.e2e.ts">
+<properties>
+<property name="skip" value="proof capture only">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+</testsuites>

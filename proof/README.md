@@ -34,3 +34,21 @@ Each line: the artifact and what it proves. Logs are redacted (account ids, JWTs
 - `04-cms-before.png`, `04b-cms-editor.png`, `05-cms-after.png`: live price before, the edit in Payload admin, live price after publishing.
 - `06-storybook.png`: Storybook with the InvoiceTable story.
 - `07-ci.png`: GitHub Actions run on `main`, all jobs green.
+
+## Phase 2: cloud (AWS ap-southeast-2, EKS)
+
+- `phase2-cloud/resources.txt`: Terraform state list and describe calls: EKS 1.35 with 2 x t3.large, RDS PostgreSQL 16 db.t4g.micro (private, single AZ), S3 payslip PDFs, ECR images, Secrets Manager, IRSA annotations, the classic load balancer, every pod.
+- `phase2-cloud/logs/cloud-payroll-run.txt`: the headline through the ingress on EKS: 50 payslips -> 5 invoices -> 20 categorised lines -> searchable in 15.8 s.
+- `phase2-cloud/logs/cloudwatch-sample.txt`: Fluent Bit -> CloudWatch Logs: the run moving through payroll, gRPC invoicing, the LLM and the indexer.
+- `phase2-cloud/logs/pods.txt`: the CMS database init, the migrate job seed and invoicing logs, all reading their secrets from Secrets Manager through IRSA.
+- `phase2-cloud/logs/deploy.txt`: the whole `deploy.sh` run (redacted).
+- `phase2-cloud/tests/playwright.xml`, `playwright-report/`: the three Playwright flows against EKS.
+- `phase2-cloud/tests/lighthouse/`, `lighthouse.txt`: Lighthouse on EKS: performance, accessibility and SEO 1.0 on `/` and `/pricing`.
+- `phase2-cloud/screenshots/01-cloud-run-page.png`: the run page on EKS (invoiced in 7.1 s).
+- `phase2-cloud/screenshots/02-cloud-home.png`: the CMS home page on EKS.
+- `phase2-cloud/screenshots/cloud-*.png`: pricing, search and the CMS publish before, during and after on EKS.
+
+## Phase 3: destroy
+
+- `phase3-destroy/destroy.txt`: Helm releases uninstalled first (the load balancer goes with the ingress Service), ECR and S3 emptied, `terraform destroy` of 36 resources.
+- `phase3-destroy/verify-destroyed.txt`: no EKS cluster, RDS instance, S3 bucket, ECR repository, VPC, load balancer, EBS volume, EC2 instance, NAT gateway, secret or log group left; the tagging API lists nothing. Exit 0.

@@ -1,0 +1,24 @@
+== POST http://<ingress>/payroll/runs {"period": "2026-12"}
+{
+    "id": "b09f45d6-8832-4d9b-9c17-6ae1f0080ba2",
+    "period": "2026-12",
+    "status": "completed",
+    "payslips": 50,
+    "totals": {
+        "currency": "EUR",
+        "gross_minor": 30941000,
+        "tax_minor": 8562400,
+        "net_minor": 22378600,
+        "employer_minor": 7904108
+    },
+    "created_at": "2026-12-18T20:50:11.515760Z",
+    "completed_at": "2026-12-18T20:50:12.168835Z",
+    "invoiced_at": null
+}
+== poll GraphQL run(id) until every cost centre is invoiced
+status=invoiced payslips=50 invoices=5 lines=20 sources={'llm': 16, 'fallback': 4} categories=['benefits', 'fees', 'salaries', 'taxes']
+gross=30941000 net=22378600 (EUR minor units)
+== search: "health insurance Engineering" (GraphQL -> search -> Elasticsearch)
+total=5 first=Engineering facets=[('benefits', 5), ('fees', 5), ('salaries', 5), ('taxes', 5)]
+run_id=b09f45d6-8832-4d9b-9c17-6ae1f0080ba2
+HEADLINE PASS: 50 payslips -> 5 invoices -> indexed and searchable in 15.8 s (limit 60 s)

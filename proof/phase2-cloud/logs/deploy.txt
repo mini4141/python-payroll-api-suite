@@ -1,0 +1,128 @@
+== identity
+arn:aws:iam::<account>:user/deployer
+== 1. terraform apply
+fluent_bit_role_arn = "arn:aws:iam::<account>:role/python-payroll-api-suite-fluent-bit"
+log_group = "/aws/eks/python-payroll-api-suite/containers"
+vpc_id = "vpc-<id>"
+== 2. images -> ECR
+<account>.dkr.ecr.ap-southeast-2.amazonaws.com/python-payroll-api-suite/py:cloud
+<account>.dkr.ecr.ap-southeast-2.amazonaws.com/python-payroll-api-suite/web:cloud
+== 3. kubeconfig, NGINX ingress controller (classic ELB)
+node/ip-10-44-0-247.ap-southeast-2.compute.internal condition met
+node/ip-10-44-1-149.ap-southeast-2.compute.internal condition met
+STATUS: deployed
+== 4. Fluent Bit -> CloudWatch Logs (IRSA)
+STATUS: deployed
+== 5. helm: payroll-suite (RDS, S3 and Secrets Manager through IRSA)
+STATUS: deployed
+REVISION: 1
+NAME                            READY  STATUS     RESTARTS  NODE
+bff-6cd7b75ff5-8fldz            1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+elasticsearch-76d5b88b88-cht66  1/1    Running    0         ip-10-44-0-247.ap-southeast-2.compute.internal
+invoicing-5c9b5784d6-f6rvz      1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+kafka-56885ff8d5-95wxr          1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+llm-6b67f65fdf-ftfff            1/1    Running    0         ip-10-44-0-247.ap-southeast-2.compute.internal
+migrate-7f22h                   0/1    Completed  0         ip-10-44-1-149.ap-southeast-2.compute.internal
+payroll-6859bcbdcf-pmtfw        1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+redis-57bddc4d9-8628c           1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+search-687b7b6f9f-4qnf8         1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+web-774594dd64-9kb9r            1/1    Running    0         ip-10-44-1-149.ap-southeast-2.compute.internal
+== 6. wait for the ingress
+== 7. headline, Playwright, Lighthouse against the cloud
+== POST http://<ingress>/payroll/runs {"period": "2026-12"}
+{
+    "id": "b09f45d6-8832-4d9b-9c17-6ae1f0080ba2",
+    "period": "2026-12",
+    "status": "completed",
+    "payslips": 50,
+    "totals": {
+        "currency": "EUR",
+        "gross_minor": 30941000,
+        "tax_minor": 8562400,
+        "net_minor": 22378600,
+        "employer_minor": 7904108
+    },
+    "created_at": "2026-12-18T20:50:11.515760Z",
+    "completed_at": "2026-12-18T20:50:12.168835Z",
+    "invoiced_at": null
+}
+== poll GraphQL run(id) until every cost centre is invoiced
+status=invoiced payslips=50 invoices=5 lines=20 sources={'llm': 16, 'fallback': 4} categories=['benefits', 'fees', 'salaries', 'taxes']
+gross=30941000 net=22378600 (EUR minor units)
+== search: "health insurance Engineering" (GraphQL -> search -> Elasticsearch)
+total=5 first=Engineering facets=[('benefits', 5), ('fees', 5), ('salaries', 5), ('taxes', 5)]
+run_id=b09f45d6-8832-4d9b-9c17-6ae1f0080ba2
+HEADLINE PASS: 50 payslips -> 5 invoices -> indexed and searchable in 15.8 s (limit 60 s)
+== screenshots (phase2)
+Running 5 tests using 1 worker
+  ok 1 cms.e2e.ts:6:1 › publishing a pricing block in Payload changes the live page (12.2s)
+  ok 2 marketing.e2e.ts:5:1 › home and pricing come from the CMS; the CTA variant is sticky and its click is counted (3.2s)
+run invoiced and on screen in 7.6 s
+  ok 3 payroll.e2e.ts:5:1 › payroll run for 50 employees ends as categorised, searchable invoices (10.3s)
+  -  4 screens.e2e.ts:6:1 › storybook: InvoiceTable story
+  -  5 screens.e2e.ts:13:1 › ci: GitHub Actions run on main
+  2 skipped
+  3 passed (28.9s)
+01-cloud-run-page.png
+02-cloud-home.png
+cloud-02-pricing.png
+cloud-03b-search.png
+cloud-04-cms-before.png
+cloud-04b-cms-editor.png
+cloud-05-cms-after.png
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+⚠️   GitHub token not set
+Healthcheck passed!
+Running Lighthouse 3 time(s) on http://<ingress>/
+Run #1...failed!
+Error: Lighthouse failed with exit code 1
+    at ChildProcess.<anonymous> (C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\4-python-payroll-api-suite\node_modules\.pnpm\@lhci+cli@0.17.0_@types+node@22.20.8_supports-color@7.2.0\node_modules\@lhci\cli\src\collect\node-runner.js:122:21)
+    at ChildProcess.emit (node:events:508:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:294:12)
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "http://<ingress>/",
+  "mainDocumentUrl": "http://<ingress>/",
+  "finalDisplayedUrl": "chrome-error://chromewebdata/",
+  "finalUrl": "http://<ingress>/",
+  "fetchTime": "2026-12-18T20:51:18.436Z",
+  "gatherMode": "navigation",
+  "runtimeError": {
+    "code": "NO_FCP",
+    "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+    "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-4/repos/4-python-payroll-api-suite/node_modules/.pnpm/lighthouse@13.8.0_proxy-age_de364251d0c9bffd665819af77a3ab61/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)",
+    "artifactKey": "PageLoadError"
+  },
+  "runWarnings": [
+    "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "environment": {
+    "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "benchmarkIndex": 1276.5,
+    "credits": {}
+  },
+  "audits": {
+    "is-on-https": {
+      "id": "is-on-https",
+      "title": "Uses HTTPS",
+      "description": "All sites should be protected with HTTPS, even ones that don't handle sensitive data. This includes avoiding [mixed content](https://developers.google.com/web/fundamentals/security/prevent-mixed-content/what-is-mixed-content), where some resources are loaded over HTTP despite the initial request being served over HTTPS. HTTPS prevents intruders from tampering with or passively listening in on the communications between your app and your users, and is a prerequisite for HTTP/2 and many new web platform APIs. [Learn more about HTTPS](https://developer.chrome.com/docs/lighthouse/pwa/is-on-https/).",
+      "score": null,
+      "scoreDisplayMode": "error",
+      "errorMessage": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+      "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-4/repos/4-python-payroll-api-suite/node_modules/.pnpm/lighthouse@13.8.0_proxy-age_de364251d0c9bffd665819af77a3ab61/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)"
+    },
+    "redirects-http": {
+      "id": "redirects-http",
+      "title": "Redirects HTTP traffic to HTTPS",
+      "description": "Make sure that you redirect all HTTP traffic to HTTPS in order to enable secure web features for all your users. [Learn more](https://developer.chrome.com/docs/lighthouse/pwa/redirects-http/).",
+      "score": null,
+      "scoreDisplayMode": "error",
+      "errorMessage": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+      "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-4/repos/4-python-payroll-api-suite/node_modules/.pnpm/lighthouse@13.8.0_proxy-age_de364251d0c9bffd665819af77a3ab61/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)"
+Runtime error encountered: The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)
+collected: resources.txt, logs/cloudwatch-sample.txt, logs/pods.txt
+deploy complete. Run scripts/destroy.sh now.
+exit=0

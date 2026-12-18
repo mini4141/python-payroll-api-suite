@@ -1,0 +1,40 @@
+# CloudWatch Logs sample: /aws/eks/python-payroll-api-suite/containers (2026-12-18T20:53:49Z)
+## log streams
+pod-kube.var.log.containers.migrate-7f22h_default_migrate-9702a431b35b8c17f3011d8e90043d9a6a28b6d99c52bebbb51fab4d97d3ae05.log
+pod-kube.var.log.containers.web-774594dd64-9kb9r_default_web-755a1592e1c5a9354502afd189789b8cefd3007f9fbaaacd2e10df448a8f5a64.log
+pod-kube.var.log.containers.web-774594dd64-9kb9r_default_cms-db-7889c3769cb652f177a8aebff1c01a921c67c6339b7bf4e0b971c0452ae09e9e.log
+pod-kube.var.log.containers.fluent-bit-aws-for-fluent-bit-2gbw8_amazon-cloudwatch_aws-for-fluent-bit-13285feb873646273e569515b2bb18704774a356435d0ee4135d9f59f87e29a4.log
+pod-kube.var.log.containers.search-687b7b6f9f-4qnf8_default_search-34bd1e4d2fac7c6fc68273ac1c270bbaa13556780edc3d977d7533e3c4b45614.log
+pod-kube.var.log.containers.elasticsearch-76d5b88b88-cht66_default_elasticsearch-bafdfb5aa9a9092add6ef8ec185470ca803420ab9388173da10e58836fd3a2d9.log
+pod-kube.var.log.containers.web-8fddf98d-dv7dz_default_web-6b5a1e8ffa8731177e8059cc5ee737f88a99c397bdab5b1c0341eee5bafa5f3c.log
+pod-kube.var.log.containers.ingress-nginx-controller-5f66756497-xv8x2_ingress-nginx_controller-bd34ee08c54588e7cfb18c5abbf67b4a06007f165d856b8dcd511f79fc8f6305.log
+pod-kube.var.log.containers.kafka-56885ff8d5-95wxr_default_kafka-0db6f010ea69696ce11f7545c60aafd3e74811991f0ceba29de5790e40514105.log
+pod-kube.var.log.containers.payroll-6859bcbdcf-pmtfw_default_payroll-4edca4b184a53d777495f4e6021fb2b8a3e17d9c4389510fcef0f1812cf7e062.log
+pod-kube.var.log.containers.bff-6cd7b75ff5-8fldz_default_bff-8371872db9cf9e2f6a6bf37fd802846dcbb8fcfa43a825a141910641d7418cce.log
+pod-kube.var.log.containers.invoicing-5c9b5784d6-f6rvz_default_invoicing-ed7bf8f1536e9443f6c00a6c565500c6c60fbf20780b13ea17ab893b001b19d0.log
+pod-kube.var.log.containers.llm-6b67f65fdf-ftfff_default_llm-dafbb61e94a882755437f6fdc3099a73a93f7e7a3390b594d95ab7d00c654bff.log
+pod-kube.var.log.containers.web-8fddf98d-dv7dz_default_cms-db-6172b9f1945bfe784b6c30a7ac57aa4bdabc7c03fd53ab8e81958811c658a66b.log
+pod-kube.var.log.containers.redis-57bddc4d9-8628c_default_redis-079c802ee82b739f38fbfe0cb3ead54d67e77e7d00507db891316dd332c55dee.log
+None
+
+## filter "payroll run completed"
+{"time":"2026-12-18T20:50:12.20421182Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:12.202Z\", \"level\": \"info\", \"logger\": \"payroll\", \"msg\": \"payroll run completed\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"period\": \"2026-12\", \"payslips\": 50, \"pdfs_uploaded\": 50, \"event\": \"payroll.run.completed\"}","data":{"ts":"2026-12-18T20:50:12.202Z","level":"info","logger":"payroll","msg":"payroll run completed","run_id":"b09f45d6-8832-4d9b-9c17-6ae1f008
+{"time":"2026-12-18T20:50:53.732700539Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:53.732Z\", \"level\": \"info\", \"logger\": \"payroll\", \"msg\": \"payroll run completed\", \"run_id\": \"6306fb08-7736-4192-84d9-f8f51ec26b67\", \"period\": \"2026-12\", \"payslips\": 50, \"pdfs_uploaded\": 50, \"event\": \"payroll.run.completed\"}","data":{"ts":"2026-12-18T20:50:53.732Z","level":"info","logger":"payroll","msg":"payroll run completed","run_id":"6306fb08-7736-4192-84d9-f8f51ec
+
+## filter "invoice issued over gRPC"
+{"time":"2026-12-18T20:50:17.268564426Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:17.268Z\", \"level\": \"info\", \"logger\": \"payroll.invoicer\", \"msg\": \"invoice issued over gRPC\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Operations\", \"invoice_id\": \"22d19d3d-3f79-4c80-8714-9decff7635ab\", \"total_minor\": 8749471, \"lines\": 4}","data":{"ts":"2026-12-18T20:50:17.268Z","level":"info","logger":"payroll.invoicer","msg":"invoice issued o
+{"time":"2026-12-18T20:50:19.577646273Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:19.577Z\", \"level\": \"info\", \"logger\": \"payroll.invoicer\", \"msg\": \"invoice issued over gRPC\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Finance\", \"invoice_id\": \"55d68561-af7a-49f8-ac9e-1b91391046b6\", \"total_minor\": 8200684, \"lines\": 4}","data":{"ts":"2026-12-18T20:50:19.577Z","level":"info","logger":"payroll.invoicer","msg":"invoice issued over
+{"time":"2026-12-18T20:50:21.092262316Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:21.092Z\", \"level\": \"info\", \"logger\": \"payroll.invoicer\", \"msg\": \"invoice issued over gRPC\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Customer Support\", \"invoice_id\": \"24feda36-e365-4784-a022-f8143449aa8a\", \"total_minor\": 7417905, \"lines\": 4}","data":{"ts":"2026-12-18T20:50:21.092Z","level":"info","logger":"payroll.invoicer","msg":"invoice is
+None
+
+## filter "llm categorised line"
+{"time":"2026-12-18T20:50:19.557370223Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:19.557Z\", \"level\": \"info\", \"logger\": \"invoicing.llm\", \"msg\": \"llm categorised line\", \"text\": \"Private health insurance top-up, 10 members\", \"category\": \"benefits\", \"source\": \"llm\", \"ms\": 7310}","data":{"ts":"2026-12-18T20:50:19.557Z","level":"info","logger":"invoicing.llm","msg":"llm categorised line","text":"Private health insurance top-up, 10 members","category":"be
+{"time":"2026-12-18T20:50:19.559565621Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:19.559Z\", \"level\": \"info\", \"logger\": \"invoicing.llm\", \"msg\": \"llm categorised line\", \"text\": \"Gross salaries, Finance team (10 employees)\", \"category\": \"salaries\", \"source\": \"llm\", \"ms\": 7313}","data":{"ts":"2026-12-18T20:50:19.559Z","level":"info","logger":"invoicing.llm","msg":"llm categorised line","text":"Gross salaries, Finance team (10 employees)","category":"sa
+{"time":"2026-12-18T20:50:19.560020469Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:19.559Z\", \"level\": \"info\", \"logger\": \"invoicing.llm\", \"msg\": \"llm categorised line\", \"text\": \"Employer social security contributions, Finance\", \"category\": \"taxes\", \"source\": \"llm\", \"ms\": 7313}","data":{"ts":"2026-12-18T20:50:19.559Z","level":"info","logger":"invoicing.llm","msg":"llm categorised line","text":"Employer social security contributions, Finance","category
+None
+
+## filter "invoice indexed"
+{"time":"2026-12-18T20:50:17.700981606Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:17.700Z\", \"level\": \"info\", \"logger\": \"search.indexer\", \"msg\": \"invoice indexed\", \"invoice_id\": \"22d19d3d-3f79-4c80-8714-9decff7635ab\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Operations\"}","data":{"ts":"2026-12-18T20:50:17.700Z","level":"info","logger":"search.indexer","msg":"invoice indexed","invoice_id":"22d19d3d-3f79-4c80-8714-9decff7635ab",
+{"time":"2026-12-18T20:50:19.861660708Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:19.861Z\", \"level\": \"info\", \"logger\": \"search.indexer\", \"msg\": \"invoice indexed\", \"invoice_id\": \"55d68561-af7a-49f8-ac9e-1b91391046b6\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Finance\"}","data":{"ts":"2026-12-18T20:50:19.861Z","level":"info","logger":"search.indexer","msg":"invoice indexed","invoice_id":"55d68561-af7a-49f8-ac9e-1b91391046b6","ru
+{"time":"2026-12-18T20:50:21.991126912Z","stream":"stdout","_p":"F","log":"{\"ts\": \"2026-12-18T20:50:21.990Z\", \"level\": \"info\", \"logger\": \"search.indexer\", \"msg\": \"invoice indexed\", \"invoice_id\": \"24feda36-e365-4784-a022-f8143449aa8a\", \"run_id\": \"b09f45d6-8832-4d9b-9c17-6ae1f0080ba2\", \"cost_centre\": \"Customer Support\"}","data":{"ts":"2026-12-18T20:50:21.990Z","level":"info","logger":"search.indexer","msg":"invoice indexed","invoice_id":"24feda36-e365-4784-a022-f8143449
+None

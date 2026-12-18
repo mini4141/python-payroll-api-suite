@@ -10,7 +10,8 @@ module.exports = {
       settings: {
         preset: 'desktop',
         onlyCategories: ['performance', 'accessibility', 'seo', 'best-practices'],
-        chromeFlags: '--headless=new --no-sandbox',
+        // the showcase ingress is plain HTTP: stop Chrome upgrading it to HTTPS (no listener on 443)
+        chromeFlags: '--headless=new --no-sandbox --disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
       },
     },
     assert: {

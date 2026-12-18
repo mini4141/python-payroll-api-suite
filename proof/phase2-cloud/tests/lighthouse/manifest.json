@@ -1,0 +1,74 @@
+[
+  {
+    "url": "http://ingress.example/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_12.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_12.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://ingress.example/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_27.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_27.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://ingress.example/pricing",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_57_52.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_57_52.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://ingress.example/pricing",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_58_05.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_58_05.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://ingress.example/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_39.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress--2026_12_18_20_57_39.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://ingress.example/pricing",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_58_17.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase2-cloud\\tests\\lighthouse\\ingress-pricing-2026_12_18_20_58_17.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.74,
+      "seo": 1
+    }
+  }
+]

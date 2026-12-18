@@ -1,0 +1,17 @@
+verify-destroyed @ 2026-12-18T21:10:35Z (account redacted, region ap-southeast-2)
+OK    EKS cluster python-payroll-api-suite
+OK    RDS instance python-payroll-api-suite
+OK    S3 buckets python-payroll-api-suite-*
+OK    ECR repositories python-payroll-api-suite/*
+OK    VPC tagged Project=python-payroll-api-suite
+OK    Classic load balancers tagged for the cluster
+OK    ELBv2 load balancers tagged for the cluster
+OK    EBS volumes tagged for the cluster
+OK    EBS volumes of the node group
+OK    EC2 instances of the node group
+OK    NAT gateways tagged for the project
+OK    Secrets python-payroll-api-suite/*
+OK    CloudWatch log groups /aws/eks/python-payroll-api-suite
+--- tagging API (Project=python-payroll-api-suite)
+OK    tagging API lists nothing
+RESULT: nothing billable remains

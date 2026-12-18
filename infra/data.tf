@@ -59,7 +59,8 @@ resource "aws_secretsmanager_secret_version" "app" {
   secret_id = aws_secretsmanager_secret.app.id
   secret_string = join("\n", [
     "DATABASE_URL=postgresql+asyncpg://payroll:${random_password.db.result}@${aws_db_instance.main.address}:5432/payroll",
-    "DATABASE_URI=postgresql://payroll:${random_password.db.result}@${aws_db_instance.main.address}:5432/cms",
+    # RDS for PostgreSQL 16 enforces TLS; node-postgres needs it asked for (asyncpg negotiates it itself)
+    "DATABASE_URI=postgresql://payroll:${random_password.db.result}@${aws_db_instance.main.address}:5432/cms?sslmode=no-verify",
     "JWT_SECRET=${random_password.app["jwt"].result}",
     "PAYLOAD_SECRET=${random_password.app["payload"].result}",
     "DEMO_PASSWORD=${random_password.app["demo"].result}",
