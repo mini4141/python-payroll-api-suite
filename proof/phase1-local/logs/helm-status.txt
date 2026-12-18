@@ -1,0 +1,57 @@
+# Helm chart on kind (scripts/kind-helm.sh, 2026-12-18): every pod in-cluster, headline through the NGINX ingress
+== kind cluster ppas
+Creating cluster "ppas" ...
+Have a nice day! 👋
+loaded python-payroll-api-suite/py:dev
+loaded python-payroll-api-suite/web:dev
+loaded postgres:16.11
+loaded apache/kafka:3.9.1
+loaded docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+loaded redis:7.4.12-alpine
+loaded localstack/localstack:4.9.2
+loaded ghcr.io/ggml-org/llama.cpp:server-v1.2.0
+loaded registry.k8s.io/ingress-nginx/controller:v1.15.1
+== NGINX ingress controller (ingress-nginx chart 4.15.1)
+STATUS: deployed
+REVISION: 1
+== helm upgrade --install payroll-suite (kind values: in-cluster PostgreSQL and S3)
+STATUS: deployed
+REVISION: 1
+NAME: payroll-suite
+LAST DEPLOYED: Sat Dec 19 03:21:46 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+NAME            AGE
+NAME                TYPE     DATA   AGE
+NAME            DATA   AGE
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+NAME                        READY   STATUS    RESTARTS   AGE
+NAME            CLASS   HOSTS   ADDRESS        PORTS   AGE
+NAME                           READY  STATUS     AGE
+bff-5764c546ff-mqk2p           1/1    Running    3m11s
+elasticsearch-6585bcf8d-dmrzt  1/1    Running    3m11s
+invoicing-648df5668d-nj8zh     1/1    Running    (95s
+kafka-69fd57c76b-4c48b         1/1    Running    3m11s
+llm-6cddc7bf5-qlwcw            1/1    Running    3m11s
+migrate-wrdcz                  0/1    Completed  58s
+payroll-7fb54b5f9-4jsdc        1/1    Running    (85s
+postgres-56b6d9fcb6-xp58g      1/1    Running    3m11s
+redis-556b49545d-4j8gg         1/1    Running    3m11s
+s3-5f959595d-7kj9n             1/1    Running    3m11s
+search-6c667d7bb7-gv7ng        1/1    Running    3m11s
+web-5b978b79bd-z8bpp           1/1    Running    3m11s
+NAME            CLASS   HOSTS   ADDRESS        PORTS   AGE
+payroll-suite   nginx   *       10.96.73.187   80      3m11s
+== headline through the ingress (http://localhost:18590)
+== POST http://localhost:18590/payroll/runs {"period": "2026-11"}
+== poll GraphQL run(id) until every cost centre is invoiced
+status=invoiced payslips=50 invoices=5 lines=20 sources={'llm': 16, 'fallback': 4} categories=['benefits', 'fees', 'salaries', 'taxes']
+== search: "health insurance Engineering" (GraphQL -> search -> Elasticsearch)
+total=5 first=Engineering facets=[('benefits', 5), ('fees', 5), ('salaries', 5), ('taxes', 5)]
+HEADLINE PASS: 50 payslips -> 5 invoices -> indexed and searchable in 14.8 s (limit 60 s)
+== delete the kind cluster
+Deleting cluster "ppas" ...
+Deleted nodes: ["ppas-control-plane"]
+exit=0

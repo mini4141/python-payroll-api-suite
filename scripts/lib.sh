@@ -3,7 +3,8 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOCAL="$ROOT/.local"
 mkdir -p "$LOCAL"
-COMPOSE="docker compose -f $ROOT/docker-compose.yml --env-file $ROOT/.env"
+ROOT_W=$(cygpath -m "$ROOT" 2>/dev/null || echo "$ROOT")
+COMPOSE="docker compose -f $ROOT_W/docker-compose.yml --env-file $ROOT_W/.env"
 
 rand() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' | head -c "${1:-24}"; }
 
@@ -18,6 +19,10 @@ ensure_env() {
   # shellcheck disable=SC1091
   . "$ROOT/.env"
   set +a
+  # cloud runs use the demo and CMS admin passwords from Secrets Manager (Terraform), not the local .env
+  [ -n "${OVERRIDE_DEMO_PASSWORD:-}" ] && DEMO_PASSWORD=$OVERRIDE_DEMO_PASSWORD
+  [ -n "${OVERRIDE_CMS_ADMIN_PASSWORD:-}" ] && CMS_ADMIN_PASSWORD=$OVERRIDE_CMS_ADMIN_PASSWORD
+  return 0
 }
 
 wait_http() { # url tries
@@ -42,7 +47,7 @@ gql() { # token query-json
 }
 
 psql_q() { # sql (local Postgres container, or PSQL override in the cloud)
-  ${PSQL:-$COMPOSE exec -T postgres psql -U payroll -d payroll} -At -c "$1"
+  MSYS_NO_PATHCONV=1 ${PSQL:-$COMPOSE exec -T postgres psql -U payroll -d payroll} -At -c "$1"
 }
 
 redact() { sed -E -e 's/[0-9]{12}/<account>/g' -e 's/(eyJ[A-Za-z0-9_-]{10})[A-Za-z0-9._-]+/\1<redacted-jwt>/g' -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g'; }

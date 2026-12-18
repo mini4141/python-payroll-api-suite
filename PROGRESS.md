@@ -14,33 +14,33 @@ Cloud window: not started
 
 ## Requirement coverage (SPECS §2)
 
-- [ ] Python with FastAPI: `services/*`, pytest reports
-- [ ] Microservices design: three services and the BFF, `docs/architecture.md`
-- [ ] REST, gRPC, GraphQL, OpenAPI: `logs/openapi.json`, `logs/grpc-call.txt`, `logs/graphql-query.txt`
-- [ ] SQL and NoSQL stores, Redis, Kafka, Elasticsearch: `logs/payroll-run.txt`
-- [ ] AI-assisted development with review: `docs/AI_USAGE.md`
-- [ ] Payroll, payments, invoicing domain: `screenshots/03-run-page.png`
-- [ ] TDD and tests as the safety net: run calculator test written first
-- [ ] React and TypeScript front end: `web/`
-- [ ] Java/Spring or Python back end, REST and GraphQL APIs: `logs/graphql-query.txt`
-- [ ] AWS: `phase2-cloud/resources.txt`
-- [ ] Storybook and design collaboration: `screenshots/06-storybook.png`
-- [ ] Python, SQL, React and Next.js in production services
-- [ ] Secure systems: auth, API security, secrets: `logs/auth-check.txt`
-- [ ] Docker and Kubernetes: `logs/helm-status.txt`
-- [ ] LLM inference engine (vLLM class): `logs/llm-categorise.txt`
-- [ ] Website with React, TypeScript, Tailwind: `screenshots/01-home.png`
-- [ ] CMS and publishing workflow: `screenshots/04-cms-before.png`, `05-cms-after.png`
-- [ ] SEO, performance, accessibility: `tests/lighthouse/`
-- [ ] A/B experiments: `logs/ab-counts.txt`
+- [x] Python with FastAPI: `services/*`, pytest reports
+- [x] Microservices design: three services and the BFF, `docs/architecture.md`
+- [x] REST, gRPC, GraphQL, OpenAPI: `logs/openapi.json`, `logs/grpc-call.txt`, `logs/graphql-query.txt`
+- [x] SQL and NoSQL stores, Redis, Kafka, Elasticsearch: `logs/payroll-run.txt`
+- [x] AI-assisted development with review: `docs/AI_USAGE.md`
+- [x] Payroll, payments, invoicing domain: `screenshots/03-run-page.png`
+- [x] TDD and tests as the safety net: run calculator test written first
+- [x] React and TypeScript front end: `web/`
+- [x] Java/Spring or Python back end, REST and GraphQL APIs: `logs/graphql-query.txt`
+- [ ] AWS: `phase2-cloud/resources.txt` (Phase 2)
+- [x] Storybook and design collaboration: `screenshots/06-storybook.png`
+- [x] Python, SQL, React and Next.js in production services
+- [x] Secure systems: auth, API security, secrets: `logs/auth-check.txt`
+- [x] Docker and Kubernetes: `logs/helm-status.txt`
+- [x] LLM inference engine (vLLM class): `logs/llm-categorise.txt`
+- [x] Website with React, TypeScript, Tailwind: `screenshots/01-home.png`
+- [x] CMS and publishing workflow: `screenshots/04-cms-before.png`, `05-cms-after.png`
+- [x] SEO, performance, accessibility: `tests/lighthouse/`
+- [x] A/B experiments: `logs/ab-counts.txt`
 
 ## Phase 1: local (SPECS §9)
 
-- [ ] `tests/`: pytest, Vitest, Playwright, Lighthouse reports
-- [ ] `logs/`: payroll-run, grpc-call, graphql-query, llm-categorise, ab-counts, auth-check, openapi.json
-- [ ] `screenshots/01-home.png`, `02-pricing.png`, `03-run-page.png`, `04-cms-before.png`, `05-cms-after.png`, `06-storybook.png`, `07-ci.png`
-- [ ] kind runs the Helm chart once (`logs/helm-status.txt`)
-- [ ] `scripts/test-all.sh` green, CI green on `main`
+- [x] `tests/`: pytest, Vitest, Playwright, Lighthouse reports
+- [x] `logs/`: payroll-run, grpc-call, graphql-query, llm-categorise, ab-counts, auth-check, openapi.json
+- [x] `screenshots/01-home.png`, `02-pricing.png`, `03-run-page.png`, `04-cms-before.png`, `05-cms-after.png`, `06-storybook.png`, `07-ci.png`
+- [x] kind runs the Helm chart once (`logs/helm-status.txt`)
+- [x] `scripts/test-all.sh` green, CI green on `main`
 
 ## Phase 2: cloud, AWS (SPECS §10)
 

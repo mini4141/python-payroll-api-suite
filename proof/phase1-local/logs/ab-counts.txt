@@ -1,0 +1,13 @@
+# CTA clicks per variant (middleware cookie cta_variant=A|B, click -> GraphQL ctaClick -> PostgreSQL)
+{"data":{"ctaClick":true}}  <- variant A
+{"data":{"ctaClick":true}}  <- variant B
+{"data":{"ctaClick":true}}  <- variant A
+{"data":{"ctaClick":true}}  <- variant B
+{"data":{"ctaClick":true}}  <- variant B
+# variant shown for a new visitor (cookie set by middleware):
+set-cookie: cta_variant=A
+# SELECT variant, count(*) FROM cta_clicks GROUP BY variant
+A|11
+B|15
+# GraphQL ctaCounts
+{"data":{"ctaCounts":[{"variant":"A","clicks":11},{"variant":"B","clicks":15}]}}

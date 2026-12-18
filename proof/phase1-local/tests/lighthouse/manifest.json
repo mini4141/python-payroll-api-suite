@@ -1,0 +1,74 @@
+[
+  {
+    "url": "http://localhost:3410/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_32.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_32.report.json",
+    "summary": {
+      "performance": 0.99,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://localhost:3410/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_47.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_47.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://localhost:3410/pricing",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_02.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_02.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://localhost:3410/pricing",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_18.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_18.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://localhost:3410/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_15.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost--2026_12_18_19_55_15.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://localhost:3410/pricing",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_32.report.html",
+    "jsonPath": "C:\\Users\\ThinkPad\\Pictures\\mmvie-v3\\weeks\\week-4\\repos\\4-python-payroll-api-suite\\proof\\phase1-local\\tests\\lighthouse\\localhost-pricing-2026_12_18_19_56_32.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  }
+]

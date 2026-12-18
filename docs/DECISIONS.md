@@ -17,3 +17,6 @@ One line each: date, decision, reason.
 - 2026-12-19: `/graphql` on the web origin is a route handler proxying to the BFF (Next rewrites are frozen at build time in standalone output).
 - 2026-12-19: Local host ports moved off the defaults (Postgres 15433, web 3410, ES 59200, Kafka 59092, llama 58080) because other projects on this PC hold 5432, 55432 and 3000.
 - 2026-12-19: pnpm 12 `minimumReleaseAge` kept; Playwright 1.65.2 and LHCI 0.17.0 because the newest releases are under a day old.
+- 2026-12-19: Kept Qwen2.5-0.5B (CPU, about 400 MB) although it mislabels unfamiliar lines in the proof log ("Pension scheme employer top-up" -> fees, "Office plants" -> benefits). The product's own lines are categorised correctly (20/20); a 1.5B model would be more accurate but too slow for 20 lines in under a minute on a t3.large. Documented, not hidden.
+- 2026-12-19: kind needs the compose stack stopped: with both running, the kind control plane lost leader election (kube-controller-manager crash loop) during the startup CPU surge.
+- 2026-12-19: Storybook (Vite) forced to the automatic JSX runtime: tsconfig keeps `jsx: preserve` for Next.js, which made stories fail with `React is not defined`.

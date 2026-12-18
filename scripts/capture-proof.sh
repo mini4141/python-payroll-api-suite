@@ -14,6 +14,8 @@ esac
 export BASE_URL
 mkdir -p "$OUT/logs" "$OUT/screenshots" "$OUT/tests"
 L="$OUT/logs"
+# docker exec into Linux containers: no Git Bash path conversion of the in-container paths
+dx() { MSYS_NO_PATHCONV=1 $COMPOSE exec -T "$@"; }
 CHROME_PATH=$(cd tests/e2e && node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))")
 
 if [ "$PHASE" = phase1 ]; then
@@ -25,6 +27,8 @@ if [ "$PHASE" = phase1 ]; then
     echo "# Headline: POST /payroll/runs for 50 employees, end to end ($(date -u +%FT%TZ))"
     bash scripts/headline.sh
     RUN_ID=$(cat "$LOCAL/last-run-id")
+    # two more reads of the finished run: the BFF serves them from Redis
+    for _ in 1 2; do gql "$TOKEN" '{"query":"query($id:ID!){run(id:$id){status}}","variables":{"id":"'$RUN_ID'"}}' >/dev/null; done
     echo
     echo "# Service logs for run $RUN_ID (structured JSON)"
     $COMPOSE logs --no-log-prefix payroll invoicing search 2>/dev/null | grep "$RUN_ID" | grep -v '"llm categorised' | head -20
@@ -36,23 +40,23 @@ if [ "$PHASE" = phase1 ]; then
     $COMPOSE logs --no-log-prefix bff 2>/dev/null | grep "$RUN_ID" | grep -E 'cache (hit|miss)' | tail -4
     echo
     echo "# Kafka: topic end offsets (one event per run, one per invoice)"
-    $COMPOSE exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic payroll.run.completed
-    $COMPOSE exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic invoice.issued
+    dx kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic payroll.run.completed
+    dx kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic invoice.issued
     echo "# Kafka: consumer groups"
-    $COMPOSE exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --all-groups 2>/dev/null | awk 'NF {print $1, $2, $3, $4, $5, $6}' | column -t
+    dx kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --all-groups 2>/dev/null | awk 'NF {print $1, $2, $3, $4, $5, $6}' | column -t
     echo
     echo "# PostgreSQL rows for the run"
     psql_q "select 'payslips', count(*) from payslips where run_id='$RUN_ID' union all select 'invoices', count(*) from invoices where run_id='$RUN_ID' union all select 'invoice_lines', count(*) from invoice_lines l join invoices i on i.id=l.invoice_id where i.run_id='$RUN_ID' union all select 'lines by llm', count(*) from invoice_lines l join invoices i on i.id=l.invoice_id where i.run_id='$RUN_ID' and l.source='llm'"
     echo
     echo "# S3 (LocalStack) payslip PDFs for the run"
-    $COMPOSE exec -T s3 awslocal s3 ls "s3://python-payroll-api-suite-payslips/payslips/2026-12/$RUN_ID/" | wc -l | xargs echo "objects:"
+    dx s3 awslocal s3 ls "s3://python-payroll-api-suite-payslips/payslips/2026-12/$RUN_ID/" | wc -l | xargs echo "objects:"
     echo
     echo "# Elasticsearch indexes"
     curl -fsS "localhost:59200/_cat/indices/invoices,employees?v&h=index,docs.count,store.size"
   } 2>&1 | redact >"$L/payroll-run.txt"
 
   echo "== grpc-call.txt"
-  $COMPOSE exec -T payroll python -m tools.grpc_call 2>&1 | redact >"$L/grpc-call.txt"
+  dx payroll python -m tools.grpc_call 2>&1 | redact >"$L/grpc-call.txt"
 
   echo "== graphql-query.txt"
   {
@@ -120,7 +124,10 @@ echo "== screenshots ($PHASE)"
 SB_PID=""
 if [ "$PHASE" = phase1 ]; then
   [ -d web/storybook-static ] || pnpm --filter payroll-suite-web build-storybook
-  (cd web/storybook-static && python -m http.server 6106 --bind 127.0.0.1 >/dev/null 2>&1) & SB_PID=$!
+  # explicit .js type: Windows' registry can map .js to text/plain, and browsers then refuse the module scripts
+  python -c "import functools, http.server as h, sys; h.SimpleHTTPRequestHandler.extensions_map.update({'.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css'}); h.ThreadingHTTPServer(('127.0.0.1', 6106), functools.partial(h.SimpleHTTPRequestHandler, directory=sys.argv[1])).serve_forever()" \
+    "$(cygpath -m "$ROOT/web/storybook-static" 2>/dev/null || echo "$ROOT/web/storybook-static")" >/dev/null 2>&1 &
+  SB_PID=$!
   export STORYBOOK_URL=http://127.0.0.1:6106
   RUN_URL=$(gh run list --branch main --workflow ci --status success --limit 1 --json url --jq '.[0].url' 2>/dev/null || true)
   [ -n "$RUN_URL" ] && export CI_RUN_URL="$RUN_URL"

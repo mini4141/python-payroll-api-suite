@@ -1,0 +1,15 @@
+GET  /payroll/runs without a token            -> 401
+GET  /payroll/runs with a forged token        -> 401
+GET  /payroll/runs with the login JWT         -> 200
+GET  /search?q=x without a token              -> 401
+GraphQL run(id) without a token               -> not authenticated: log in first
+# login rate limit (Redis, 5 per minute per client IP), wrong password from one IP:
+POST /auth/login attempt 1 -> 401
+POST /auth/login attempt 2 -> 401
+POST /auth/login attempt 3 -> 401
+POST /auth/login attempt 4 -> 401
+POST /auth/login attempt 5 -> 401
+POST /auth/login attempt 6 -> 429
+POST /auth/login attempt 7 -> 429
+# secrets: .env is gitignored and generated; on AWS they come from Secrets Manager (see phase2-cloud)
+.gitignore:2:.env	.env

@@ -1,0 +1,12 @@
+# POST /categorise on invoicing -> llama.cpp server (Qwen2.5-0.5B-Instruct Q4_K_M, OpenAI-compatible API)
+model: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
+{"text":"Gross salaries, Finance team (10 employees)","category":"salaries","source":"llm"}
+{"text":"Pension scheme employer top-up","category":"fees","source":"llm"}
+{"text":"Employer social security contributions, Sales","category":"taxes","source":"llm"}
+{"text":"Payroll bureau monthly charge","category":"fees","source":"llm"}
+{"text":"Office plants for the Lisbon hub","category":"benefits","source":"llm"}
+
+# LLM down (container stopped): the 5 s timeout path falls back to keywords and says so
+{"text":"Private health insurance top-up, 10 members","category":"benefits","source":"fallback"}
+{"ts": "2026-12-18T20:10:03.335Z", "level": "info", "logger": "invoicing.llm", "msg": "llm unavailable, keyword fallback", "text": "Private health insurance top-up, 10 members", "category": "benefits", "source": "fallback", "error": "ConnectError", "ms": 3977}
+llm restarted

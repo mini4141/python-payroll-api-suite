@@ -1,0 +1,1254 @@
+{
+  "payroll": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "payroll",
+      "description": "Runs a monthly payroll and emits payroll.run.completed.",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/healthz": {
+        "get": {
+          "tags": [
+            "health"
+          ],
+          "summary": "Healthz",
+          "operationId": "healthz_healthz_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Healthz Healthz Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/payroll/runs": {
+        "post": {
+          "tags": [
+            "payroll"
+          ],
+          "summary": "Create Run",
+          "operationId": "create_run_payroll_runs_post",
+          "parameters": [
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RunOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "tags": [
+            "payroll"
+          ],
+          "summary": "List Runs",
+          "operationId": "list_runs_payroll_runs_get",
+          "parameters": [
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RunOut"
+                    },
+                    "title": "Response List Runs Payroll Runs Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/payroll/runs/{run_id}": {
+        "get": {
+          "tags": [
+            "payroll"
+          ],
+          "summary": "Get Run",
+          "operationId": "get_run_payroll_runs__run_id__get",
+          "parameters": [
+            {
+              "name": "run_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Run Id"
+              }
+            },
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RunOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/payroll/runs/{run_id}/payslips": {
+        "get": {
+          "tags": [
+            "payroll"
+          ],
+          "summary": "Payslips",
+          "operationId": "payslips_payroll_runs__run_id__payslips_get",
+          "parameters": [
+            {
+              "name": "run_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Run Id"
+              }
+            },
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/PayslipOut"
+                    },
+                    "title": "Response Payslips Payroll Runs  Run Id  Payslips Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "PayslipOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "employee": {
+              "type": "string",
+              "title": "Employee"
+            },
+            "country": {
+              "type": "string",
+              "title": "Country"
+            },
+            "cost_centre": {
+              "type": "string",
+              "title": "Cost Centre"
+            },
+            "gross_minor": {
+              "type": "integer",
+              "title": "Gross Minor"
+            },
+            "tax_minor": {
+              "type": "integer",
+              "title": "Tax Minor"
+            },
+            "net_minor": {
+              "type": "integer",
+              "title": "Net Minor"
+            },
+            "currency": {
+              "type": "string",
+              "title": "Currency"
+            },
+            "pdf_key": {
+              "type": "string",
+              "title": "Pdf Key"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "employee",
+            "country",
+            "cost_centre",
+            "gross_minor",
+            "tax_minor",
+            "net_minor",
+            "currency",
+            "pdf_key"
+          ],
+          "title": "PayslipOut"
+        },
+        "RunOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "period": {
+              "type": "string",
+              "title": "Period"
+            },
+            "status": {
+              "type": "string",
+              "title": "Status"
+            },
+            "payslips": {
+              "type": "integer",
+              "title": "Payslips"
+            },
+            "totals": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Totals"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Created At"
+            },
+            "completed_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completed At"
+            },
+            "invoiced_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Invoiced At"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "period",
+            "status",
+            "payslips",
+            "totals",
+            "created_at",
+            "completed_at",
+            "invoiced_at"
+          ],
+          "title": "RunOut"
+        },
+        "RunRequest": {
+          "properties": {
+            "period": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+              "title": "Period",
+              "examples": [
+                "2026-12"
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "period"
+          ],
+          "title": "RunRequest"
+        },
+        "Totals": {
+          "properties": {
+            "currency": {
+              "type": "string",
+              "title": "Currency"
+            },
+            "gross_minor": {
+              "type": "integer",
+              "title": "Gross Minor"
+            },
+            "tax_minor": {
+              "type": "integer",
+              "title": "Tax Minor"
+            },
+            "net_minor": {
+              "type": "integer",
+              "title": "Net Minor"
+            },
+            "employer_minor": {
+              "type": "integer",
+              "title": "Employer Minor"
+            }
+          },
+          "type": "object",
+          "required": [
+            "currency",
+            "gross_minor",
+            "tax_minor",
+            "net_minor",
+            "employer_minor"
+          ],
+          "title": "Totals"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    }
+  },
+  "invoicing": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "invoicing",
+      "description": "Invoices per cost centre with LLM line categories.",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/healthz": {
+        "get": {
+          "tags": [
+            "health"
+          ],
+          "summary": "Healthz",
+          "operationId": "healthz_healthz_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Healthz Healthz Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/invoices": {
+        "get": {
+          "tags": [
+            "invoicing"
+          ],
+          "summary": "Invoices",
+          "operationId": "invoices_invoices_get",
+          "parameters": [
+            {
+              "name": "run_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Run Id"
+              }
+            },
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/InvoiceOut"
+                    },
+                    "title": "Response Invoices Invoices Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/categorise": {
+        "post": {
+          "tags": [
+            "invoicing"
+          ],
+          "summary": "Categorise One",
+          "operationId": "categorise_one_categorise_post",
+          "parameters": [
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriseIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriseOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "CategoriseIn": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "title": "Text"
+            }
+          },
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "title": "CategoriseIn"
+        },
+        "CategoriseOut": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "title": "Text"
+            },
+            "category": {
+              "type": "string",
+              "title": "Category"
+            },
+            "source": {
+              "type": "string",
+              "title": "Source"
+            }
+          },
+          "type": "object",
+          "required": [
+            "text",
+            "category",
+            "source"
+          ],
+          "title": "CategoriseOut"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "InvoiceOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "run_id": {
+              "type": "string",
+              "title": "Run Id"
+            },
+            "period": {
+              "type": "string",
+              "title": "Period"
+            },
+            "cost_centre": {
+              "type": "string",
+              "title": "Cost Centre"
+            },
+            "total_minor": {
+              "type": "integer",
+              "title": "Total Minor"
+            },
+            "currency": {
+              "type": "string",
+              "title": "Currency"
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/components/schemas/LineOut"
+              },
+              "type": "array",
+              "title": "Lines"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "run_id",
+            "period",
+            "cost_centre",
+            "total_minor",
+            "currency",
+            "lines"
+          ],
+          "title": "InvoiceOut"
+        },
+        "LineOut": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "title": "Text"
+            },
+            "amount_minor": {
+              "type": "integer",
+              "title": "Amount Minor"
+            },
+            "category": {
+              "type": "string",
+              "title": "Category"
+            },
+            "source": {
+              "type": "string",
+              "title": "Source"
+            }
+          },
+          "type": "object",
+          "required": [
+            "text",
+            "amount_minor",
+            "category",
+            "source"
+          ],
+          "title": "LineOut"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    }
+  },
+  "search": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "search",
+      "description": "Invoice and employee search on Elasticsearch.",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/healthz": {
+        "get": {
+          "tags": [
+            "health"
+          ],
+          "summary": "Healthz",
+          "operationId": "healthz_healthz_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Healthz Healthz Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/search": {
+        "get": {
+          "tags": [
+            "search"
+          ],
+          "summary": "Search",
+          "operationId": "search_search_get",
+          "parameters": [
+            {
+              "name": "q",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "free text",
+                "title": "Q"
+              },
+              "description": "free text"
+            },
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "salaries | taxes | benefits | fees | other",
+                "title": "Category"
+              },
+              "description": "salaries | taxes | benefits | fees | other"
+            },
+            {
+              "name": "run_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Run Id"
+              }
+            },
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Search Search Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/search/employees": {
+        "get": {
+          "tags": [
+            "search"
+          ],
+          "summary": "Employees",
+          "operationId": "employees_search_employees_get",
+          "parameters": [
+            {
+              "name": "q",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Q"
+              }
+            },
+            {
+              "name": "authorization",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Authorization"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Employees Search Employees Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    }
+  },
+  "bff": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "bff",
+      "description": "GraphQL BFF (Strawberry) for the web app.",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/healthz": {
+        "get": {
+          "tags": [
+            "health"
+          ],
+          "summary": "Healthz",
+          "operationId": "healthz_healthz_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Healthz Healthz Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/graphql": {
+        "get": {
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          }
+        },
+        "post": {
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "/auth/login": {
+        "post": {
+          "tags": [
+            "auth"
+          ],
+          "summary": "Login",
+          "operationId": "login_auth_login_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIn"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Login Auth Login Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "LoginIn": {
+          "properties": {
+            "username": {
+              "type": "string",
+              "title": "Username"
+            },
+            "password": {
+              "type": "string",
+              "title": "Password"
+            }
+          },
+          "type": "object",
+          "required": [
+            "username",
+            "password"
+          ],
+          "title": "LoginIn"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    }
+  }
+}

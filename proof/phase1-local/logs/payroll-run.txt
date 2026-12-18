@@ -1,0 +1,92 @@
+# Headline: POST /payroll/runs for 50 employees, end to end (2026-12-18T20:09:21Z)
+== POST http://localhost:8010/payroll/runs {"period": "2026-12"}
+{
+    "id": "9d2ee42e-f868-4a60-944a-bb1629208f0b",
+    "period": "2026-12",
+    "status": "completed",
+    "payslips": 50,
+    "totals": {
+        "currency": "EUR",
+        "gross_minor": 30941000,
+        "tax_minor": 8562400,
+        "net_minor": 22378600,
+        "employer_minor": 7904108
+    },
+    "created_at": "2026-12-18T20:09:22.554295Z",
+    "completed_at": "2026-12-18T20:09:23.062823Z",
+    "invoiced_at": null
+}
+== poll GraphQL run(id) until every cost centre is invoiced
+status=invoiced payslips=50 invoices=5 lines=20 sources={'llm': 20, 'fallback': 0} categories=['benefits', 'fees', 'salaries', 'taxes']
+gross=30941000 net=22378600 (EUR minor units)
+== search: "health insurance Engineering" (GraphQL -> search -> Elasticsearch)
+total=5 first=Engineering facets=[('benefits', 5), ('fees', 5), ('salaries', 5), ('taxes', 5)]
+run_id=9d2ee42e-f868-4a60-944a-bb1629208f0b
+HEADLINE PASS: 50 payslips -> 5 invoices -> indexed and searchable in 8.7 s (limit 60 s)
+
+# Service logs for run 9d2ee42e-f868-4a60-944a-bb1629208f0b (structured JSON)
+{"ts": "2026-12-18T20:09:24.093Z", "level": "info", "logger": "search.indexer", "msg": "employees indexed", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "employees": 50}
+{"ts": "2026-12-18T20:09:24.251Z", "level": "info", "logger": "search.indexer", "msg": "invoice indexed", "invoice_id": "d9683f11-0a73-48c4-a22c-af26715d1189", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Customer Support"}
+{"ts": "2026-12-18T20:09:25.294Z", "level": "info", "logger": "search.indexer", "msg": "invoice indexed", "invoice_id": "a21959fa-7b39-4ae7-94f0-ce7e4991d514", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Engineering"}
+{"ts": "2026-12-18T20:09:26.335Z", "level": "info", "logger": "search.indexer", "msg": "invoice indexed", "invoice_id": "3cdf6a02-00fc-434d-b4b9-8a833c314467", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Finance"}
+{"ts": "2026-12-18T20:09:27.359Z", "level": "info", "logger": "search.indexer", "msg": "invoice indexed", "invoice_id": "1353b8c3-99df-4d6f-a9ec-316c7567bbf9", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Operations"}
+{"ts": "2026-12-18T20:09:29.393Z", "level": "info", "logger": "search.indexer", "msg": "invoice indexed", "invoice_id": "5a938171-80e8-46f7-a6b5-5762971d78e0", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Sales"}
+{"ts": "2026-12-18T20:09:23.085Z", "level": "info", "logger": "payroll", "msg": "payroll run completed", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "period": "2026-12", "payslips": 50, "pdfs_uploaded": 50, "event": "payroll.run.completed"}
+{"ts": "2026-12-18T20:09:24.141Z", "level": "info", "logger": "payroll.invoicer", "msg": "invoice issued over gRPC", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Customer Support", "invoice_id": "d9683f11-0a73-48c4-a22c-af26715d1189", "total_minor": 7417905, "lines": 4}
+{"ts": "2026-12-18T20:09:25.222Z", "level": "info", "logger": "payroll.invoicer", "msg": "invoice issued over gRPC", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Engineering", "invoice_id": "a21959fa-7b39-4ae7-94f0-ce7e4991d514", "total_minor": 8238749, "lines": 4}
+{"ts": "2026-12-18T20:09:26.187Z", "level": "info", "logger": "payroll.invoicer", "msg": "invoice issued over gRPC", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Finance", "invoice_id": "3cdf6a02-00fc-434d-b4b9-8a833c314467", "total_minor": 8200684, "lines": 4}
+{"ts": "2026-12-18T20:09:27.245Z", "level": "info", "logger": "payroll.invoicer", "msg": "invoice issued over gRPC", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Operations", "invoice_id": "1353b8c3-99df-4d6f-a9ec-316c7567bbf9", "total_minor": 8749471, "lines": 4}
+{"ts": "2026-12-18T20:09:28.918Z", "level": "info", "logger": "payroll.invoicer", "msg": "invoice issued over gRPC", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Sales", "invoice_id": "5a938171-80e8-46f7-a6b5-5762971d78e0", "total_minor": 7708299, "lines": 4}
+{"ts": "2026-12-18T20:09:24.140Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "d9683f11-0a73-48c4-a22c-af26715d1189", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Customer Support", "total_minor": 7417905, "event": "invoice.issued"}
+{"ts": "2026-12-18T20:09:25.219Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "a21959fa-7b39-4ae7-94f0-ce7e4991d514", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Engineering", "total_minor": 8238749, "event": "invoice.issued"}
+{"ts": "2026-12-18T20:09:26.182Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "3cdf6a02-00fc-434d-b4b9-8a833c314467", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Finance", "total_minor": 8200684, "event": "invoice.issued"}
+{"ts": "2026-12-18T20:09:27.240Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "1353b8c3-99df-4d6f-a9ec-316c7567bbf9", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Operations", "total_minor": 8749471, "event": "invoice.issued"}
+{"ts": "2026-12-18T20:09:28.916Z", "level": "info", "logger": "invoicing", "msg": "invoice stored and published", "invoice_id": "5a938171-80e8-46f7-a6b5-5762971d78e0", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "cost_centre": "Sales", "total_minor": 7708299, "event": "invoice.issued"}
+
+# LLM line categorisation for this run (first 6 of 20)
+{"ts": "2026-12-18T20:09:24.049Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Private health insurance top-up, 10 members", "category": "benefits", "source": "llm", "ms": 949}
+{"ts": "2026-12-18T20:09:24.052Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer social security contributions, Customer Support", "category": "taxes", "source": "llm", "ms": 954}
+{"ts": "2026-12-18T20:09:24.122Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer of record service fee, 10 x EUR 199.00", "category": "fees", "source": "llm", "ms": 1021}
+{"ts": "2026-12-18T20:09:24.126Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Gross salaries, Customer Support team (10 employees)", "category": "salaries", "source": "llm", "ms": 1030}
+{"ts": "2026-12-18T20:09:25.128Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Gross salaries, Engineering team (10 employees)", "category": "salaries", "source": "llm", "ms": 2022}
+{"ts": "2026-12-18T20:09:25.132Z", "level": "info", "logger": "invoicing.llm", "msg": "llm categorised line", "text": "Employer social security contributions, Engineering", "category": "taxes", "source": "llm", "ms": 2026}
+
+# BFF Redis cache for the run summary
+{"ts": "2026-12-18T20:09:27.939Z", "level": "info", "logger": "bff", "msg": "run summary cache miss", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "status": "completed", "ttl": 1}
+{"ts": "2026-12-18T20:09:29.777Z", "level": "info", "logger": "bff", "msg": "run summary cache miss", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b", "status": "invoiced", "ttl": 300}
+{"ts": "2026-12-18T20:09:31.903Z", "level": "info", "logger": "bff", "msg": "run summary cache hit", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b"}
+{"ts": "2026-12-18T20:09:32.214Z", "level": "info", "logger": "bff", "msg": "run summary cache hit", "run_id": "9d2ee42e-f868-4a60-944a-bb1629208f0b"}
+
+# Kafka: topic end offsets (one event per run, one per invoice)
+payroll.run.completed:0:6
+payroll.run.completed:1:2
+payroll.run.completed:2:10
+invoice.issued:0:30
+invoice.issued:1:10
+invoice.issued:2:53
+# Kafka: consumer groups
+GROUP             TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+payroll-invoicer  payroll.run.completed  2          10              10              0
+payroll-invoicer  payroll.run.completed  1          2               2               0
+payroll-invoicer  payroll.run.completed  0          6               6               0
+GROUP             TOPIC                  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+search-indexer    payroll.run.completed  2          10              10              0
+search-indexer    payroll.run.completed  1          2               2               0
+search-indexer    invoice.issued         2          53              53              0
+search-indexer    payroll.run.completed  0          6               6               0
+search-indexer    invoice.issued         0          30              30              0
+search-indexer    invoice.issued         1          10              10              0
+
+# PostgreSQL rows for the run
+payslips|50
+invoices|5
+invoice_lines|20
+lines by llm|20
+
+# S3 (LocalStack) payslip PDFs for the run
+objects: 50
+
+# Elasticsearch indexes
+index     docs.count store.size
+invoices         462    220.2kb
+employees         50     28.6kb

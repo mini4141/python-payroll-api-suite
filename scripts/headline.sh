@@ -26,7 +26,6 @@ for _ in $(seq 1 120); do
   [ "$STATUS" = invoiced ] && break
   sleep 1
 done
-end=$(date +%s.%N)
 DOC="$DOC" python - <<'PY'
 import json, os
 run = json.loads(os.environ["DOC"])["data"]["run"]
@@ -40,14 +39,16 @@ assert all(l["category"] and l["source"] in ("llm", "fallback") for l in lines)
 PY
 
 echo "== search: \"health insurance Engineering\" (GraphQL -> search -> Elasticsearch)"
-for _ in $(seq 1 20); do
+for _ in $(seq 1 60); do
   S=$(gql "$TOKEN" '{"query":"query($r:String){searchInvoices(q:\"health insurance Engineering\", runId:$r){total hits{costCentre categories} categoryFacets{key count}}}","variables":{"r":"'$RUN_ID'"}}')
   echo "$S" | grep -q '"total":5' && break
   sleep 1
 done
+end=$(date +%s.%N)
 S="$S" python - <<'PY'
 import json, os
 r = json.loads(os.environ["S"])["data"]["searchInvoices"]
+assert r["total"] == 5, f"only {r['total']} of 5 invoices indexed after 60 s"
 print(f"total={r['total']} first={r['hits'][0]['costCentre']} facets={[(f['key'], f['count']) for f in r['categoryFacets']]}")
 assert r["hits"][0]["costCentre"] == "Engineering"
 PY

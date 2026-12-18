@@ -1,0 +1,143 @@
+POST http://localhost:3410/graphql  (Authorization: Bearer <jwt>)
+{
+    "query": "query($id:ID!){ run(id:$id){ id period status payslips totals{currency grossMinor taxMinor netMinor employerMinor} invoices{costCentre totalMinor lines{text amountMinor category source}} } }",
+    "variables": {
+        "id": "d67ea7eb-b4a0-4e3f-ac43-bd5b050b5f66"
+    }
+}
+--- response
+{
+  "data": {
+    "run": {
+      "id": "d67ea7eb-b4a0-4e3f-ac43-bd5b050b5f66",
+      "period": "2026-12",
+      "status": "invoiced",
+      "payslips": 50,
+      "totals": {
+        "currency": "EUR",
+        "grossMinor": 30941000,
+        "taxMinor": 8562400,
+        "netMinor": 22378600,
+        "employerMinor": 7904108
+      },
+      "invoices": [
+        {
+          "costCentre": "Customer Support",
+          "totalMinor": 7417905,
+          "lines": [
+            {
+              "text": "Gross salaries, Customer Support team (10 employees)",
+              "amountMinor": 5832000,
+              "category": "salaries",
+              "source": "llm"
+            },
+            {
+              "text": "Employer social security contributions, Customer Support",
+              "amountMinor": 1291905,
+              "category": "taxes",
+              "source": "llm"
+            },
+            {
+              "text": "Private health insurance top-up, 10 members",
+              "amountMinor": 95000,
+              "category": "benefits",
+              "source": "llm"
+            },
+            {
+              "text": "Employer of record service fee, 10 x EUR 199.00",
+              "amountMinor": 199000,
+              "category": "fees",
+              "source": "llm"
+            }
+          ]
+        },
+        {
+          "costCentre": "Engineering",
+          "totalMinor": 8238749,
+          "lines": [
+            {
+              "text": "Gross salaries, Engineering team (10 employees)",
+              "amountMinor": 6252500,
+              "category": "salaries",
+              "source": "llm"
+            },
+            {
+              "text": "Employer social security contributions, Engineering",
+              "amountMinor": 1692249,
+              "category": "taxes",
+              "source": "llm"
+            },
+            {
+              "text": "Private health insurance top-up, 10 members",
+              "amountMinor": 95000,
+              "category": "benefits",
+              "source": "llm"
+            },
+            {
+              "text": "Employer of record service fee, 10 x EUR 199.00",
+              "amountMinor": 199000,
+              "category": "fees",
+              "source": "llm"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+... (2 of 5 invoices shown)
+
+POST http://localhost:3410/graphql
+{"query":"{ searchInvoices(q:\"pension\"){ total hits{ costCentre categories score } categoryFacets{ key count } } }"}
+--- response
+{
+    "data": {
+        "searchInvoices": {
+            "total": 4,
+            "hits": [
+                {
+                    "costCentre": "Demo",
+                    "categories": [
+                        "fees",
+                        "salaries"
+                    ],
+                    "score": 3.6639423
+                },
+                {
+                    "costCentre": "Demo",
+                    "categories": [
+                        "fees",
+                        "salaries"
+                    ],
+                    "score": 3.6639423
+                },
+                {
+                    "costCentre": "Demo",
+                    "categories": [
+                        "fees",
+                        "salaries"
+                    ],
+                    "score": 3.6639423
+                },
+                {
+                    "costCentre": "Demo",
+                    "categories": [
+                        "fees",
+                        "salaries"
+                    ],
+                    "score": 3.6639423
+                }
+            ],
+            "categoryFacets": [
+                {
+                    "key": "fees",
+                    "count": 4
+                },
+                {
+                    "key": "salaries",
+                    "count": 4
+                }
+            ]
+        }
+    }
+}

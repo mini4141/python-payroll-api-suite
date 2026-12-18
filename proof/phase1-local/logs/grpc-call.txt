@@ -1,0 +1,60 @@
+--> invoicing:50051 payrollsuite.invoicing.v1.InvoicingService/IssueInvoice
+run_id: "grpc-contract-demo"
+period: "2026-12"
+cost_centre: "Demo"
+lines {
+  text: "Gross salaries, Demo team (2 employees)"
+  amount {
+    amount_minor: 1200000
+    currency: "EUR"
+  }
+}
+lines {
+  text: "Pension scheme employer top-up"
+  amount {
+    amount_minor: 36000
+    currency: "EUR"
+  }
+}
+lines {
+  text: "Payroll bureau monthly charge"
+  amount {
+    amount_minor: 39800
+    currency: "EUR"
+  }
+}
+
+<-- OK
+invoice_id: "d730a6b7-62b3-44b7-8824-e9e35131aaf4"
+total {
+  amount_minor: 1275800
+  currency: "EUR"
+}
+lines {
+  text: "Gross salaries, Demo team (2 employees)"
+  amount {
+    amount_minor: 1200000
+    currency: "EUR"
+  }
+  category: "salaries"
+  source: "llm"
+}
+lines {
+  text: "Pension scheme employer top-up"
+  amount {
+    amount_minor: 36000
+    currency: "EUR"
+  }
+  category: "fees"
+  source: "llm"
+}
+lines {
+  text: "Payroll bureau monthly charge"
+  amount {
+    amount_minor: 39800
+    currency: "EUR"
+  }
+  category: "fees"
+  source: "llm"
+}
+
