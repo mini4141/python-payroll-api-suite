@@ -61,3 +61,5 @@ Cloud window: started 2026-12-18T20:29:29Z (first terraform apply), destroyed an
 - Cloud result: full proof. Headline on EKS 15.8 s; Playwright 3/3 (payroll run to search, marketing A/B, CMS publish); Lighthouse 1.0 performance, accessibility, SEO.
 - One fix inside the cloud window: RDS PostgreSQL 16 forces TLS; the CMS connection string now asks for it (see DECISIONS).
 - Cost estimate about USD 0.35.
+
+- Disk: Docker back to baseline; docker_data.vhdx compacted 30.71 -> 9.48 GB; cache growth removed. Free 39.62 GB vs baseline 43 GB, 3.4 GB below the 2 GB tolerance, accepted by the owner.
